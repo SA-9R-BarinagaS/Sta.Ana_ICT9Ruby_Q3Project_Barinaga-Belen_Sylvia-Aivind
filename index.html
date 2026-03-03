@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+   
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>MRT-3 Fare Guide</title>
+
+   
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #000;
+            color: #fff;
+        
+        }
+
+        .navbar, .footer {
+            background-color: #111;
+        }
+
+        .btn-custom {
+            background-color: #fff;
+            color: #000;
+            font-weight: bold;
+        }
+
+        .btn-custom:hover {
+            background-color: #ccc;
+        }
+
+        .card {
+            background-color: #111;
+            border: 1px solid #fff;
+        }
+
+        select, input {
+            background-color: #000 !important;
+            color: #fff !important;
+            border: 1px solid #fff !important;
+        }
+
+        
+        @media (max-width: 576px) {
+            .card {
+                padding: 20px !important;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark px-3">
+    <div class="container-fluid">
+
+        <a class="navbar-brand fw-bold" href="#">MRT-3 Fare Guide</a>
+
+       
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+       
+        <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+            <div class="d-flex flex-column flex-lg-row gap-2 mt-3 mt-lg-0">
+                <a class="btn btn-custom" href="index.html">Home</a>
+                <a class="btn btn-custom" href="#">Schedule</a>
+                <a class="btn btn-custom" href="#">Help</a>
+                <a class="btn btn-custom" href="page2.html">Create Account</a>
+            </div>
+        </div>
+
+    </div>
+</nav>
+
+
+<div class="container py-5">
+
+    <h1 class="text-center mb-4">Fare Calculator</h1>
+
+    <div class="card p-4 mx-auto" style="max-width: 600px;">
+
+      
+        <div class="row g-3 mb-3">
+
+            <div class="col-12 col-md-6">
+                <label class="form-label">Pickup Station</label>
+                <select id="pickup" class="form-control">
+                    <option value="0">North Avenue</option>
+                    <option value="1">Quezon Avenue</option>
+                    <option value="2">GMA Kamuning</option>
+                    <option value="3">Cubao</option>
+                    <option value="4">Shaw Boulevard</option>
+                    <option value="5">Ayala</option>
+                    <option value="6">Taft Avenue</option>
+                </select>
+            </div>
+
+            <div class="col-12 col-md-6">
+                <label class="form-label">Destination</label>
+                <select id="dropoff" class="form-control">
+                    <option value="0">North Avenue</option>
+                    <option value="1">Quezon Avenue</option>
+                    <option value="2">GMA Kamuning</option>
+                    <option value="3">Cubao</option>
+                    <option value="4">Shaw Boulevard</option>
+                    <option value="5">Ayala</option>
+                    <option value="6">Taft Avenue</option>
+                </select>
+            </div>
+
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">Passenger Type</label>
+            <select id="passengerType" class="form-control">
+                <option value="regular">Regular</option>
+                <option value="discount">Senior / PWD / Student (20% Off)</option>
+            </select>
+        </div>
+
+        <button class="btn btn-custom w-100" onclick="calculateFare()">Compute Fare</button>
+
+        <div class="mt-4 text-center">
+            <h4 id="result"></h4>
+        </div>
+
+    </div>
+</div>
+
+
+<footer class="footer text-center p-3">
+    <p class="mb-1">Mona Sylvia K. Barinaga & Aivind Huey Emannuel D. Belen | Grade 9 - Ruby</p>
+    <p class="mb-0">
+        Source:
+        <a href="https://www.metrolinemap.com/metro/manila/" target="_blank" class="text-white">
+            Metro Line Map
+        </a>
+    </p>
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<script>
+    var baseFare = 13;
+    var perStationRate = 3;
+
+    function calculateFare() {
+
+        var pickup = parseInt(document.getElementById("pickup").value);
+        var dropoff = parseInt(document.getElementById("dropoff").value);
+        var passengerType = document.getElementById("passengerType").value;
+
+        if (pickup === dropoff) {
+            alert("Pickup and destination cannot be the same station.");
+            return;
+        }
+
+        var distance = Math.abs(dropoff - pickup);
+        var totalFare = baseFare + (distance * perStationRate);
+
+        if (passengerType === "discount") {
+            totalFare *= 0.80;
+        }
+
+        document.getElementById("result").innerHTML =
+            "Distance: " + distance + " station(s)<br>Total Fare: ₱" + totalFare.toFixed(2);
+    }
+</script>
+
+</body>
+</html>

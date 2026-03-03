@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration Confirmation</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Times New Roman', Times, serif;
+            background: linear-gradient(135deg, #111, #2a0066);
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+            background-image: url(mrt.jpg);
+        }
+
+        .card {
+            background: rgba(0,0,0,0.7);
+            padding: 40px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        h1 {
+            margin-bottom: 20px;
+        }
+
+        .info {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        button {
+            margin-top: 25px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #00bcd4;
+            color: white;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0097a7;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h1>Registration Successful!</h1>
+    <p>Your account has been created successfully.</p>
+
+    <div class="info" id="userInfo"></div>
+
+    <button onclick="goHome()">Go to Home</button>
+</div>
+
+<script>
+const data = JSON.parse(localStorage.getItem("registrationData"));
+
+if (data) {
+    document.getElementById("userInfo").innerHTML = `
+        <p><strong>Name:</strong> ${data.firstName} ${data.lastName}</p>
+        <p><strong>Age:</strong> ${data.age}</p>
+        <p><strong>Contact:</strong> ${data.contact}</p>
+        <p><strong>Email:</strong> ${data.email}</p>
+        <p><strong>Username:</strong> ${data.username}</p>
+    `;
+}
+
+function goHome() {
+    window.location.href = "index.html";
+}
+</script>
+
+</body>
+</html>
